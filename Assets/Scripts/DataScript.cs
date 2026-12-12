@@ -17,7 +17,13 @@ public class DataScript : MonoBehaviour
 
 
 
-
+    [Serializable]
+    public class SkyBoxPerMap
+    {
+        public int MapID;
+        public Material SkyboxMat;
+        public bool IsSideStory;
+    }
 
     [Serializable]
     public class SkillPerMap
@@ -194,6 +200,9 @@ public class DataScript : MonoBehaviour
     public float ProtagExamodeGainMultiplier;
     public float examodestatmultiplier;
 
+    [Space]
+    [Header("Map Variables")]
+    public List<SkyBoxPerMap> SkyBoxLists;
 
     [Space]
     [Header("System Variables")]

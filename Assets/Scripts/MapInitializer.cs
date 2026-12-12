@@ -53,7 +53,9 @@ public class MapInitializer : MonoBehaviour
         InitializeCopyAndTalkID();
         _unitdeploymentscript.InitializeCharactersToShow();
         _unitdeploymentscript.InitializeButtons();
+        InitializeSkybox();
     }
+
 
     private void EmptyNotUnlockedPlayables()
     {
@@ -454,6 +456,20 @@ public class MapInitializer : MonoBehaviour
         }
         Character.statusEffects = new StatusEffects() { BurnTurns = 0, ConcussionTunrs = 0, WeaknessTurns = 0, RegenTurns = 0, AccelerationTurns = 0, PowerTurns = 0, ParalyzedTurns = 0, StunTurns = 0 };
         newcharacter.GetComponent<RandomScript>().InitializeRandomValues();
+    }
+
+
+    private void InitializeSkybox()
+    {
+        foreach (DataScript.SkyBoxPerMap Skyboxinfo in DataScript.instance.SkyBoxLists)
+        {
+            if (Skyboxinfo.MapID == ChapterID && Skyboxinfo.IsSideStory == IsSideStory)
+            {
+                RenderSettings.skybox = Skyboxinfo.SkyboxMat;
+                break;
+            }
+        }
+
     }
 
     private int findfirstfreeid()
