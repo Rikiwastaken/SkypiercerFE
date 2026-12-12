@@ -57,6 +57,7 @@ public class CutsceneManager : MonoBehaviour
         public Vector3 EnvironmentPosition;
         public Vector3 EnvironmentRotation;
         public Vector3 EnvironmentScale;
+        public Material Skybox;
         public List<LightVariables> LightData;
         public List<CameraVariables> CameraData;
         public int CutSceneToPlayAfterThisOne = -1; // load this cutscene after the cutscene is over
@@ -331,6 +332,7 @@ public class CutsceneManager : MonoBehaviour
         paused = false;
         CurrentCutscene = cutscenetoload;
         director.playableAsset = Cutscenes[CurrentCutscene].Timeline;
+        RenderSettings.skybox = Cutscenes[CurrentCutscene].Skybox;
         if (_FMODEventManager == null)
         {
             _FMODEventManager = FMODEventManager.instance;
