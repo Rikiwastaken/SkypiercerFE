@@ -710,10 +710,20 @@ public class ActionManager : MonoBehaviour
 
     public void Wait(UnitScript Unit = null) // permet d'attendre
     {
-        UnitScript UnitUS = currentcharacter.GetComponent<UnitScript>();
+        UnitScript UnitUS = null;
+        if (currentcharacter!=null)
+        {
+            UnitUS = currentcharacter.GetComponent<UnitScript>();
+        }
+        
         if (Unit != null)
         {
             UnitUS = Unit;
+        }
+        if(UnitUS==null)
+        {
+            Debug.LogWarning("unit was null when Waitting");
+            return;
         }
 
         Foresight.CreateAction(2, UnitUS);

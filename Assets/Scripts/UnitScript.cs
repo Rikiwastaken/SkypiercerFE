@@ -1353,6 +1353,18 @@ public class UnitScript : MonoBehaviour
         {
             UnitCharacteristics.AjustedStats.Luck = 0;
         }
+
+        SaveManager.DifficultyOptionsClass difficultyOptions = SaveManager.instance.Options._DifficultyOptionsClass;
+
+        if(UnitCharacteristics.affiliation=="playable")
+        {
+            UnitCharacteristics.AjustedStats.HP = (int)(UnitCharacteristics.AjustedStats.HP * difficultyOptions.AllyHPmultiplier);
+        }
+        else
+        {
+            UnitCharacteristics.AjustedStats.HP = (int)(UnitCharacteristics.AjustedStats.HP * difficultyOptions.EnemyHPmultiplier);
+        }
+
         if (GetSkill(45)) //transparent crossbow
         {
             UnitCharacteristics.AjustedStats.HP = (int)(UnitCharacteristics.stats.HP / 2);
@@ -1399,10 +1411,10 @@ public class UnitScript : MonoBehaviour
             if (mastery.weapontype.ToLower() == weapontounlock)
             {
 
-                int masteryearned = 1;
+                int masteryearned = 1*SaveManager.instance.Options._DifficultyOptionsClass.BladeExpMultiplier;
                 if (GetSkill(11))
                 {
-                    masteryearned += 1;
+                    masteryearned *=2;
                 }
                 if (secundary)
                 {
@@ -2527,6 +2539,9 @@ public class UnitScript : MonoBehaviour
         {
             UnitCharacteristics.SecondSkillLevel = 1;
         }
+
+        SaveManager.DifficultyOptionsClass DifficultyOptions = SaveManager.instance.Options._DifficultyOptionsClass;
+
         if (UnitCharacteristics.affiliation != "playable")
         {
 
@@ -2561,23 +2576,24 @@ public class UnitScript : MonoBehaviour
             }
             else if (UnitCharacteristics.enemyStats.classID != -1)
             {
+                float DifficultyStatBonus = DifficultyOptions.EnemyStatBonus * MapInitializer.instance.ChapterID;
                 ClassInfo classtoapply = DataScript.instance.ClassList[UnitCharacteristics.enemyStats.classID];
-                UnitCharacteristics.stats.HP = classtoapply.BaseStats.HP;
-                UnitCharacteristics.stats.Strength = classtoapply.BaseStats.Strength;
-                UnitCharacteristics.stats.Psyche = classtoapply.BaseStats.Psyche;
-                UnitCharacteristics.stats.Defense = classtoapply.BaseStats.Defense;
-                UnitCharacteristics.stats.Resistance = classtoapply.BaseStats.Resistance;
-                UnitCharacteristics.stats.Speed = classtoapply.BaseStats.Speed;
-                UnitCharacteristics.stats.Dexterity = classtoapply.BaseStats.Dexterity;
-                UnitCharacteristics.stats.Luck = classtoapply.BaseStats.Luck;
-                UnitCharacteristics.growth.HPGrowth = classtoapply.StatGrowth.HPGrowth;
-                UnitCharacteristics.growth.StrengthGrowth = classtoapply.StatGrowth.StrengthGrowth;
-                UnitCharacteristics.growth.PsycheGrowth = classtoapply.StatGrowth.PsycheGrowth;
-                UnitCharacteristics.growth.DefenseGrowth = classtoapply.StatGrowth.DefenseGrowth;
-                UnitCharacteristics.growth.ResistanceGrowth = classtoapply.StatGrowth.ResistanceGrowth;
-                UnitCharacteristics.growth.SpeedGrowth = classtoapply.StatGrowth.SpeedGrowth;
-                UnitCharacteristics.growth.DexterityGrowth = classtoapply.StatGrowth.DexterityGrowth;
-                UnitCharacteristics.growth.LuckGrowth = classtoapply.StatGrowth.LuckGrowth;
+                UnitCharacteristics.stats.HP = classtoapply.BaseStats.HP+ DifficultyOptions.EnemyStatBonus;
+                UnitCharacteristics.stats.Strength = classtoapply.BaseStats.Strength + DifficultyOptions.EnemyStatBonus;
+                UnitCharacteristics.stats.Psyche = classtoapply.BaseStats.Psyche + DifficultyOptions.EnemyStatBonus;
+                UnitCharacteristics.stats.Defense = classtoapply.BaseStats.Defense + DifficultyOptions.EnemyStatBonus;
+                UnitCharacteristics.stats.Resistance = classtoapply.BaseStats.Resistance + DifficultyOptions.EnemyStatBonus;
+                UnitCharacteristics.stats.Speed = classtoapply.BaseStats.Speed + DifficultyOptions.EnemyStatBonus;
+                UnitCharacteristics.stats.Dexterity = classtoapply.BaseStats.Dexterity + DifficultyOptions.EnemyStatBonus;
+                UnitCharacteristics.stats.Luck = classtoapply.BaseStats.Luck + DifficultyOptions.EnemyStatBonus;
+                UnitCharacteristics.growth.HPGrowth = (int)(classtoapply.StatGrowth.HPGrowth * DifficultyOptions.EnemyGrowthMultiplier);
+                UnitCharacteristics.growth.StrengthGrowth = (int)(classtoapply.StatGrowth.StrengthGrowth * DifficultyOptions.EnemyGrowthMultiplier);
+                UnitCharacteristics.growth.PsycheGrowth = (int)(classtoapply.StatGrowth.PsycheGrowth * DifficultyOptions.EnemyGrowthMultiplier);
+                UnitCharacteristics.growth.DefenseGrowth = (int)(classtoapply.StatGrowth.DefenseGrowth * DifficultyOptions.EnemyGrowthMultiplier);
+                UnitCharacteristics.growth.ResistanceGrowth = (int)(classtoapply.StatGrowth.ResistanceGrowth * DifficultyOptions.EnemyGrowthMultiplier);
+                UnitCharacteristics.growth.SpeedGrowth = (int)(classtoapply.StatGrowth.SpeedGrowth * DifficultyOptions.EnemyGrowthMultiplier);
+                UnitCharacteristics.growth.DexterityGrowth = (int)(classtoapply.StatGrowth.DexterityGrowth * DifficultyOptions.EnemyGrowthMultiplier);
+                UnitCharacteristics.growth.LuckGrowth = (int)(classtoapply.StatGrowth.LuckGrowth * DifficultyOptions.EnemyGrowthMultiplier);
                 UnitCharacteristics.movements = classtoapply.movements;
                 fixedgrowth = true;
                 int numberoflevelups = UnitCharacteristics.enemyStats.desiredlevel - UnitCharacteristics.level;
@@ -2815,7 +2831,8 @@ public class UnitScript : MonoBehaviour
         if (UnitCharacteristics.affiliation == "playable")
         {
             fixedgrowth = DataScript.instance.FixedGrowth;
-            DataScript.instance.SkillCoins++;
+            int SkillCoinsToAdd = 1*SaveManager.instance.Options._DifficultyOptionsClass.SkillCoinMultiplier;
+            DataScript.instance.SkillCoins += SkillCoinsToAdd;
         }
 
         BaseStats statsbeforelevelup = new BaseStats() { HP = UnitCharacteristics.stats.HP, Strength = UnitCharacteristics.stats.Strength, Psyche = UnitCharacteristics.stats.Psyche, Defense = UnitCharacteristics.stats.Defense, Resistance = UnitCharacteristics.stats.Resistance, Speed = UnitCharacteristics.stats.Speed, Dexterity = UnitCharacteristics.stats.Dexterity, Luck = UnitCharacteristics.stats.Luck };
@@ -4713,12 +4730,25 @@ public class UnitScript : MonoBehaviour
         }
 
 
+        // Difficulty Ajustements
+
+        SaveManager.DifficultyOptionsClass DifficultyOptions = SaveManager.instance.Options._DifficultyOptionsClass;
+
+        if(UnitCharacteristics.affiliation=="playable")
+        {
+            statbonuses.TelekDamage += (int)(100 - DifficultyOptions.AllyDmgmultiplier*100);
+            statbonuses.PhysDamage += (int)(100 - DifficultyOptions.AllyDmgmultiplier*100);
+        }
+        else
+        {
+            statbonuses.TelekDamage += (int)(100 - DifficultyOptions.EnemyDmgmultiplier * 100);
+            statbonuses.PhysDamage += (int)(100 - DifficultyOptions.EnemyDmgmultiplier * 100);
+        }
 
 
 
 
-
-        return statbonuses;
+            return statbonuses;
     }
 
 

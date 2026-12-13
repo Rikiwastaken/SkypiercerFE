@@ -3,3 +3,7 @@
 *.fbx filter=lfs diff=lfs merge=lfs -text
 Assets/Plugins/FMOD/**/*.bundle text eol=lf
 Assets/Plugins/FMOD/**/Info.plist text eol=lf
+FMOD/FMODProject/Assets/WATRWave_Medium[[:space:]]Waves[[:space:]]at[[:space:]]Pebble[[:space:]]Beach_JSE_RCoN_Stereo.wav filter=lfs diff=lfs merge=lfs -text
+SFX/Ambiance/WATRWave_Medium[[:space:]]Waves[[:space:]]at[[:space:]]Pebble[[:space:]]Beach_JSE_RCoN_Stereo.wav filter=lfs diff=lfs merge=lfs -text
+FMOD/FMODProject/Assets/SBsna_City[[:space:]]Block[[:space:]]Square[[:space:]]Storm[[:space:]]003.wav filter=lfs diff=lfs merge=lfs -text
+SFX/Ambiance/SBsna_City[[:space:]]Block[[:space:]]Square[[:space:]]Storm[[:space:]]003.wav filter=lfs diff=lfs merge=lfs -text

@@ -2822,6 +2822,9 @@ public class ActionsMenu : MonoBehaviour
             adjustedexp = (adjustedexp * (1f + (luckstat * ExpMultiplier / 100f)));
         }
 
+        // Difficulty ajustment
+        adjustedexp *= SaveManager.instance.Options._DifficultyOptionsClass.ExpMultiplier;
+
         if (adjustedexp < 0)
         {
             adjustedexp = 1f;

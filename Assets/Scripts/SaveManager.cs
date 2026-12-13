@@ -81,6 +81,22 @@ public class SaveManager : MonoBehaviour
         public bool Fullscreen;
         public bool BattleAnimations;
         public int ResolutionID = 7;
+        public DifficultyOptionsClass _DifficultyOptionsClass;
+    }
+
+    [Serializable]
+    public class DifficultyOptionsClass
+    {
+        public float EnemyHPmultiplier = 1.0f; // HP multiplier added when creating units (done)
+        public float EnemyStatBonus = 0.0f; // Bonus applied to each stat (multiplied by chapter ID); (done)
+        public float EnemyGrowthMultiplier = 1.0f; // Multiplier applied to enemy growth; (done)
+        public float EnemyDmgmultiplier = 1.0f; // Enemy damage multiplier (done)
+        public float AllyHPmultiplier = 1.0f;  // HP multiplier added when creating units (done)
+        public float AllyDmgmultiplier = 1.0f; // Ally damage multiplier (done)
+        public float ExpMultiplier = 1.0f; // Exp multiplier (done)
+        public int AffinityMultiplier = 1; // Increases Affinity gained (done)
+        public int BladeExpMultiplier = 1; // Increases Bladed exp gained
+        public int SkillCoinMultiplier = 1; // Increases Skill Coin gained when levelling up (done)
     }
 
     [SerializeField] private int numberofslots;

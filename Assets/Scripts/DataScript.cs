@@ -762,17 +762,17 @@ public class DataScript : MonoBehaviour
 
                 if (OtherUnit.GetSkill(66) && MainUnit.GetSkill(66)) //Friendly
                 {
-                    bond.BondPoints += bondincreaseperaction * 3;
+                    bond.BondPoints += bondincreaseperaction * SaveManager.instance.Options._DifficultyOptionsClass.AffinityMultiplier * 3;
 
                 }
                 else if (OtherUnit.GetSkill(66) || MainUnit.GetSkill(66))
                 {
-                    bond.BondPoints += bondincreaseperaction * 2;
+                    bond.BondPoints += bondincreaseperaction * SaveManager.instance.Options._DifficultyOptionsClass.AffinityMultiplier * 2;
 
                 }
                 else
                 {
-                    bond.BondPoints += bondincreaseperaction;
+                    bond.BondPoints += bondincreaseperaction * SaveManager.instance.Options._DifficultyOptionsClass.AffinityMultiplier;
 
                 }
                 MainUnit.AddNumber(0, true, "", true);
