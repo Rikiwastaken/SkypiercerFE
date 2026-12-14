@@ -81,6 +81,7 @@ public class SaveManager : MonoBehaviour
         public bool Fullscreen;
         public bool BattleAnimations;
         public int ResolutionID = 7;
+        public int Difficultypreset = 1; // -1: custom, 0: easy, 1: normal, 2: Hard
         public DifficultyOptionsClass _DifficultyOptionsClass;
     }
 
@@ -114,6 +115,11 @@ public class SaveManager : MonoBehaviour
     public List<int> PreviouslyDeployed = new List<int>();
 
     public List<Vector2> Resolutions = new List<Vector2>();
+
+    public DifficultyOptionsClass EasyPreset;
+    public DifficultyOptionsClass HardPreset;
+    public DifficultyOptionsClass MinForEachStat;
+    public DifficultyOptionsClass MaxForEachStat;
 
     private void Awake()
     {
@@ -267,6 +273,18 @@ public class SaveManager : MonoBehaviour
 
                 Screen.SetResolution((int)Resolutions[Options.ResolutionID].x, (int)Resolutions[Options.ResolutionID].y, Options.Fullscreen);
                 Screen.fullScreen = Options.Fullscreen;
+                switch(Options.Difficultypreset)
+                {
+                    case 0:
+                        Options._DifficultyOptionsClass = EasyPreset;
+                        break;
+                    case 1:
+                        Options._DifficultyOptionsClass = new DifficultyOptionsClass();
+                        break;
+                    case 2:
+                        Options._DifficultyOptionsClass = HardPreset;
+                        break;
+                }
             }
         }
         catch
