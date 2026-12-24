@@ -55,7 +55,7 @@ public class worldmapController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        cam = GetComponentInChildren<Camera>();
+        cam = FindAnyObjectByType<Camera>();
         CC = GetComponent<CharacterController>();
         playermodel.GetComponent<Animator>().SetBool("WorldMap", true);
 

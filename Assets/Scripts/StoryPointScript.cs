@@ -1,3 +1,4 @@
+using Unity.Cinemachine;
 using UnityEngine;
 using static CalculationToolsScript;
 
@@ -13,11 +14,14 @@ public class StoryPointScript : MonoBehaviour
 
     public int minchapterforSideStory;
 
+    private CinemachineCamera Cam;
+
     [SerializeField] private Material MainStoryMat;
     [SerializeField] private Material SideStoryMat;
 
     private void Start()
     {
+        Cam = GetComponentInChildren<CinemachineCamera>();
         if (isSideStory)
         {
             ChangeMaterialInGOHierarchy(ChapterChangeVisuals, SideStoryMat);
@@ -40,6 +44,12 @@ public class StoryPointScript : MonoBehaviour
             }
         }
 
+    }
+
+    public void StartCamMovement()
+    {
+        Cam.Priority = 100;
+        ChapterChangeVisuals.SetActive(false);
     }
 
 

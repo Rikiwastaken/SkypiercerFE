@@ -1,8 +1,11 @@
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 public class WorldMapManager : MonoBehaviour
@@ -10,7 +13,7 @@ public class WorldMapManager : MonoBehaviour
 
     public static WorldMapManager Instance;
 
-    public int selectedchapter = -1;
+    public StoryPointScript selectedStoryPoint;
 
 
     public List<string> chapternames;
@@ -34,7 +37,6 @@ public class WorldMapManager : MonoBehaviour
 
 
     private int faststravelmenudelay;
-    public bool selectedsidestory;
 
     private float TimeSinceChapterWasSelected;
 
@@ -62,6 +64,11 @@ public class WorldMapManager : MonoBehaviour
     private List<int> accessibleSideStories;
     [SerializeField] private List<GameObject> ButtonNewImages;
 
+    private Camera cam;
+
+    private Coroutine MoveCameraCoroutine;
+    [SerializeField] private Volume CamMapChoiceVolume;
+
     private void Awake()
     {
         if (Instance == null)
@@ -73,6 +80,7 @@ public class WorldMapManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        cam = FindAnyObjectByType<Camera>();
         initialPosition = ChapterUI.transform.localPosition;
         _ActivateAction = InputSystem.actions.FindAction("Validate");
         _CancelAction = InputSystem.actions.FindAction("Cancel");
@@ -105,44 +113,44 @@ public class WorldMapManager : MonoBehaviour
     void Update()
     {
         DetectNearestStoryPoint();
-        if (selectedchapter >= 0)
+        if (selectedStoryPoint != null)
         {
 
             TimeSinceChapterWasSelected += Time.deltaTime;
 
             string chaptertxt = "";
-            if (selectedsidestory)
+            if (selectedStoryPoint.isSideStory)
             {
                 if (!ChapterUI.activeSelf)
                 {
                     ChapterUI.SetActive(true);
                 }
-                chapterNametext.text = "Sidestory " + (selectedchapter + 1) + " : ";
+                chapterNametext.text = "Sidestory " + (selectedStoryPoint.chapterID + 1) + " : ";
                 int averagelvl = 0;
 
                 foreach (DataScript.SkillPerMap mapinfo in DataScript.instance.skillsPerMap)
                 {
-                    if (mapinfo.SideStoryID == selectedchapter)
+                    if (mapinfo.SideStoryID == selectedStoryPoint.chapterID)
                     {
                         averagelvl = mapinfo.averagelevel;
                     }
                 }
                 chapterlvl.text = "Lvl: " + averagelvl;
-                chaptertext.text = SideStoryNames[selectedchapter];
+                chaptertext.text = SideStoryNames[selectedStoryPoint.chapterID];
             }
-            else if (selectedchapter <= SaveManager.instance.maxchapterreached)
+            else if (selectedStoryPoint.chapterID <= SaveManager.instance.maxchapterreached)
             {
                 if (!ChapterUI.activeSelf)
                 {
                     ChapterUI.SetActive(true);
                 }
-                if (selectedchapter == 0)
+                if (selectedStoryPoint.chapterID == 0)
                 {
                     chaptertxt = "Prologue : ";
                 }
                 else
                 {
-                    chaptertxt = "Chapter " + selectedchapter + " : ";
+                    chaptertxt = "Chapter " + selectedStoryPoint.chapterID + " : ";
                 }
 
                 chapterNametext.text = chaptertxt;
@@ -150,13 +158,13 @@ public class WorldMapManager : MonoBehaviour
 
                 foreach (DataScript.SkillPerMap mapinfo in DataScript.instance.skillsPerMap)
                 {
-                    if (mapinfo.mapID == selectedchapter)
+                    if (mapinfo.mapID == selectedStoryPoint.chapterID)
                     {
                         averagelvl = mapinfo.averagelevel;
                     }
                 }
                 chapterlvl.text = "Lvl: " + averagelvl;
-                chaptertext.text = chapternames[selectedchapter];
+                chaptertext.text = chapternames[selectedStoryPoint.chapterID];
             }
 
             if (ChapterUI.activeSelf)
@@ -173,47 +181,9 @@ public class WorldMapManager : MonoBehaviour
                 if (_ActivateAction.WasPressedThisFrame() && TimeSinceChapterWasSelected > 0.5f)
                 {
 
-                    string scenename = "";
-                    if (selectedsidestory)
+                    if (MoveCameraCoroutine == null)
                     {
-                        scenename = "SideStory" + (selectedchapter + 1);
-                    }
-                    else
-                    {
-                        if (selectedchapter == 0)
-                        {
-                            scenename = "Prologue";
-                        }
-                        else
-                        {
-                            scenename = "Chapter" + selectedchapter;
-                        }
-                    }
-
-                    if (!selectedsidestory && selectedchapter == 12)
-                    {
-                        SceneLoader.instance.LoadScene("CutsceneScene", 2); //load cutscene 2
-                    }
-                    else if (!selectedsidestory && selectedchapter == 13)
-                    {
-                        SceneLoader.instance.LoadScene("CutsceneScene", 7); //load cutscene 7
-                    }
-                    else if (!selectedsidestory && selectedchapter == 14)
-                    {
-                        SceneLoader.instance.LoadScene("CutsceneScene", 10); //load cutscene 10
-                    }
-
-                    else if (!selectedsidestory && selectedchapter == 16)
-                    {
-                        SceneLoader.instance.LoadScene("CutsceneScene", 13); //load cutscene 13
-                    }
-                    else if (!selectedsidestory && selectedchapter == 17)
-                    {
-                        SceneLoader.instance.LoadScene("CutsceneScene", 14); //load cutscene 14
-                    }
-                    else
-                    {
-                        SceneLoader.instance.LoadScene(scenename);
+                        MoveCameraCoroutine = StartCoroutine(LoadMapCamMovmentCoroutine());
                     }
                 }
             }
@@ -332,6 +302,80 @@ public class WorldMapManager : MonoBehaviour
     }
 
 
+    private void LoadMap()
+    {
+        string scenename = "";
+        if (selectedStoryPoint.isSideStory)
+        {
+            scenename = "SideStory" + (selectedStoryPoint.chapterID + 1);
+        }
+        else
+        {
+            if (selectedStoryPoint.chapterID == 0)
+            {
+                scenename = "Prologue";
+            }
+            else
+            {
+                scenename = "Chapter" + selectedStoryPoint.chapterID;
+            }
+        }
+
+        if (!selectedStoryPoint.isSideStory && selectedStoryPoint.chapterID == 12)
+        {
+            SceneLoader.instance.LoadScene("CutsceneScene", 2); //load cutscene 2
+        }
+        else if (!selectedStoryPoint.isSideStory && selectedStoryPoint.chapterID == 13)
+        {
+            SceneLoader.instance.LoadScene("CutsceneScene", 7); //load cutscene 7
+        }
+        else if (!selectedStoryPoint.isSideStory && selectedStoryPoint.chapterID == 14)
+        {
+            SceneLoader.instance.LoadScene("CutsceneScene", 10); //load cutscene 10
+        }
+
+        else if (!selectedStoryPoint.isSideStory && selectedStoryPoint.chapterID == 16)
+        {
+            SceneLoader.instance.LoadScene("CutsceneScene", 13); //load cutscene 13
+        }
+        else if (!selectedStoryPoint.isSideStory && selectedStoryPoint.chapterID == 17)
+        {
+            SceneLoader.instance.LoadScene("CutsceneScene", 14); //load cutscene 14
+        }
+        else
+        {
+            SceneLoader.instance.LoadScene(scenename);
+        }
+    }
+
+    private IEnumerator LoadMapCamMovmentCoroutine()
+    {
+        if (selectedStoryPoint != null)
+        {
+
+
+            float TimeElapsed = 0f;
+            float BlendTime = cam.GetComponent<CinemachineBrain>().DefaultBlend.Time;
+            float TimeBeforeLoading = BlendTime + 0.5f;
+            selectedStoryPoint.StartCamMovement();
+
+
+            while (TimeElapsed < TimeBeforeLoading)
+            {
+                if (TimeElapsed > BlendTime)
+                {
+                    float VolumeRatio = (TimeElapsed - BlendTime) / 0.5f;
+                    CamMapChoiceVolume.weight = VolumeRatio;
+                }
+
+                TimeElapsed += Time.deltaTime;
+                yield return null;
+            }
+            LoadMap();
+        }
+        MoveCameraCoroutine = null;
+    }
+
     private void CalculateAccessibleSidestories()
     {
         int maxchapterreached = DataScript.instance.GetComponent<SaveManager>().maxchapterreached;
@@ -371,12 +415,11 @@ public class WorldMapManager : MonoBehaviour
 
         if (closest != null && mindist <= mindistforstorypoints)
         {
-            selectedsidestory = closest.GetComponent<StoryPointScript>().isSideStory;
-            selectedchapter = closest.GetComponent<StoryPointScript>().chapterID;
+            selectedStoryPoint = closest.GetComponent<StoryPointScript>();
         }
         else
         {
-            selectedchapter = -1;
+            selectedStoryPoint = null;
         }
 
     }
