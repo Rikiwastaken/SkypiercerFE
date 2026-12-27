@@ -1,6 +1,7 @@
 
 using FMODUnity;
 using System.Collections.Generic;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,7 +9,7 @@ public class worldmapController : MonoBehaviour
 {
     public static worldmapController instance;
 
-    private Camera cam;
+    [SerializeField] private CinemachineCamera cam;
 
     [SerializeField] private Transform CamHolder;
 
@@ -55,7 +56,6 @@ public class worldmapController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        cam = FindAnyObjectByType<Camera>();
         CC = GetComponent<CharacterController>();
         playermodel.GetComponent<Animator>().SetBool("WorldMap", true);
 
