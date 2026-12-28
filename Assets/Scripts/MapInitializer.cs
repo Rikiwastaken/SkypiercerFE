@@ -399,7 +399,7 @@ public class MapInitializer : MonoBehaviour
         Character.equipmentsIDs = enemyStats.equipments;
         Character.ID = findfirstfreeid();
         newcharacter.transform.parent = Characters.transform;
-        if (GridScript.instance.checkifvalidpos(enemyStats.startpos, newcharacter, 0))
+        if (GridScript.instance.checkifvalidposForSpawning(enemyStats.startpos, newcharacter, 0))
         {
             newcharacter.transform.position = new Vector3(enemyStats.startpos.x, 0, enemyStats.startpos.y);
             newcharacter.GetComponent<UnitScript>().previouspos = GridScript.GetTile(enemyStats.startpos);
@@ -416,7 +416,7 @@ public class MapInitializer : MonoBehaviour
 
                 foreach (Vector2 pos in newposlist)
                 {
-                    if (GridScript.instance.checkifvalidpos(pos, newcharacter, 0))
+                    if (GridScript.instance.checkifvalidposForSpawning(pos, newcharacter, 0))
                     {
                         newcharacter.transform.position = new Vector3(pos.x, 0, pos.y);
                         newcharacter.GetComponent<UnitScript>().previouspos = GridScript.GetTile(pos);

@@ -788,20 +788,6 @@ public class GridScript : MonoBehaviour
         return SelectedUnit;
     }
 
-    public List<GameObject> GetUnitFromTileList(List<GridSquareScript> listtiles)
-    {
-        List<GameObject> list = new List<GameObject>();
-        foreach (GridSquareScript tile in listtiles)
-        {
-            GameObject newobject = GetUnit(tile);
-            if (newobject != null)
-            {
-                list.Add(newobject);
-            }
-        }
-        return list;
-    }
-
     public GameObject GetUnit(GridSquareScript tile)
     {
         if (tile == null)
@@ -1459,7 +1445,7 @@ public class GridScript : MonoBehaviour
 
     }
 
-    public bool checkifvalidpos(Vector2 position, GameObject currentunit, int range)
+    public bool checkifvalidposForSpawning(Vector2 position, GameObject currentunit, int range)
     {
 
         List<GridSquareScript> tiles = new List<GridSquareScript>() { GetTile(position) };

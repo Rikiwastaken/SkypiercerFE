@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -11,7 +10,7 @@ public class OptionsMenuScript : MonoBehaviour
     [SerializeField] private GameObject MainCanvas;
     [Header("System Options")]
     [Space]
-    [SerializeField]private GameObject SystemCanvas;
+    [SerializeField] private GameObject SystemCanvas;
     [SerializeField] private Button MusicMain;
     [SerializeField] private Button MusicLess;
     [SerializeField] private Button MusicMore;
@@ -35,8 +34,7 @@ public class OptionsMenuScript : MonoBehaviour
 
     [SerializeField] private TextMeshProUGUI ResText;
 
-    [SerializeField] private ButtonSoundScript ButtonSoundScript;
-    
+
     [Space]
     [Header("Difficulty Options")]
     [Space]
@@ -51,7 +49,7 @@ public class OptionsMenuScript : MonoBehaviour
 
     private void Start()
     {
-        
+
         SaveManager = SaveManager.instance;
 
         InitializeButtons();
@@ -83,21 +81,21 @@ public class OptionsMenuScript : MonoBehaviour
     void FixedUpdate()
     {
         GameObject currentSelected = EventSystem.current.currentSelectedGameObject;
-        if(SystemCanvas.gameObject.activeSelf)
+        if (SystemCanvas.gameObject.activeSelf)
         {
             ManageMusicVol(currentSelected);
             ManageSEVol(currentSelected);
             ManageResolution(currentSelected);
         }
-        else if(DifficultyCanvas.gameObject.activeSelf)
+        else if (DifficultyCanvas.gameObject.activeSelf)
         {
-            if(currentSelected==LowerPresetButton)
+            if (currentSelected == LowerPresetButton)
             {
                 ChangeDifficultyPreset(SaveManager.Options.Difficultypreset - 1);
                 EventSystem.current.SetSelectedGameObject(PresetButton);
                 SaveManager.SaveOptions();
             }
-            else if(currentSelected == IncreasePresetButton)
+            else if (currentSelected == IncreasePresetButton)
             {
                 ChangeDifficultyPreset(SaveManager.Options.Difficultypreset + 1);
                 EventSystem.current.SetSelectedGameObject(PresetButton);
@@ -146,7 +144,6 @@ public class OptionsMenuScript : MonoBehaviour
                 SaveManager.Options.SEVolume = 0.000001f;
             }
             SaveManager.SaveOptions();
-            ButtonSoundScript.PlayButtonSFX();
         }
         if (selected == SEMore.gameObject)
         {
@@ -158,7 +155,6 @@ public class OptionsMenuScript : MonoBehaviour
                 SaveManager.Options.SEVolume = 2.000001f;
             }
             SaveManager.SaveOptions();
-            ButtonSoundScript.PlayButtonSFX();
         }
         SEtext.text = "Sound : " + (int)(SaveManager.Options.SEVolume * 100);
     }
@@ -219,11 +215,11 @@ public class OptionsMenuScript : MonoBehaviour
             BattleAnimations.text = "Battle Animations : Off";
         }
     }
-    
+
 
     private void ChangeDifficultyPreset(int newpreset)
     {
-        if(newpreset<=2 && newpreset >=-1)
+        if (newpreset <= 2 && newpreset >= -1)
         {
             SaveManager.Options.Difficultypreset = newpreset;
             SaveManager.DifficultyOptionsClass newDifficultyOptionsClass = null;
@@ -252,33 +248,33 @@ public class OptionsMenuScript : MonoBehaviour
             ChangeAllDifficultybuttonValues(SaveManager.Options._DifficultyOptionsClass);
             SaveManager.SaveOptions();
         }
-        
+
     }
 
     private void ChangePresetWithButtons(GameObject CurrentlySelectedButton)
     {
-        if(CurrentlySelectedButton==null)
+        if (CurrentlySelectedButton == null)
         {
             return;
         }
 
-        for(int i=0;i< DifficultyButtonScripts.Count;i++)
+        for (int i = 0; i < DifficultyButtonScripts.Count; i++)
         {
-           
-            if (CurrentlySelectedButton == DifficultyButtonScripts[i].LowerButton || CurrentlySelectedButton.name== DifficultyButtonScripts[i].LowerButton.name)
+
+            if (CurrentlySelectedButton == DifficultyButtonScripts[i].LowerButton || CurrentlySelectedButton.name == DifficultyButtonScripts[i].LowerButton.name)
             {
 
                 float currentvalue = GetDifficultyValueFromID(i, SaveManager.Options._DifficultyOptionsClass);
-                if(currentvalue> DifficultyButtonScripts[i].MinValue)
+                if (currentvalue > DifficultyButtonScripts[i].MinValue)
                 {
 
                     float RounderMultiplier = 10f;
-                    if(DifficultyButtonScripts[i].VariationWhenSelected<0.1f)
+                    if (DifficultyButtonScripts[i].VariationWhenSelected < 0.1f)
                     {
                         RounderMultiplier = 100f;
                     }
 
-                    float newvalue = Mathf.Round(Mathf.Max(currentvalue - DifficultyButtonScripts[i].VariationWhenSelected, DifficultyButtonScripts[i].MinValue)* RounderMultiplier) / RounderMultiplier;
+                    float newvalue = Mathf.Round(Mathf.Max(currentvalue - DifficultyButtonScripts[i].VariationWhenSelected, DifficultyButtonScripts[i].MinValue) * RounderMultiplier) / RounderMultiplier;
                     SetDifficultyValueFromID(i, SaveManager.Options._DifficultyOptionsClass, newvalue);
                     DifficultyButtonScripts[i].UpdateBox(newvalue);
                     SaveManager.Options.Difficultypreset = -1;
@@ -297,7 +293,7 @@ public class OptionsMenuScript : MonoBehaviour
                     {
                         RounderMultiplier = 100f;
                     }
-                    float newvalue = Mathf.Round(Mathf.Min(currentvalue + DifficultyButtonScripts[i].VariationWhenSelected, DifficultyButtonScripts[i].MaxValue)* RounderMultiplier) / RounderMultiplier;
+                    float newvalue = Mathf.Round(Mathf.Min(currentvalue + DifficultyButtonScripts[i].VariationWhenSelected, DifficultyButtonScripts[i].MaxValue) * RounderMultiplier) / RounderMultiplier;
                     SetDifficultyValueFromID(i, SaveManager.Options._DifficultyOptionsClass, newvalue);
                     DifficultyButtonScripts[i].UpdateBox(newvalue);
                     SaveManager.Options.Difficultypreset = -1;
@@ -329,7 +325,7 @@ public class OptionsMenuScript : MonoBehaviour
 
     private void ChangeAllDifficultybuttonValues(SaveManager.DifficultyOptionsClass currentDifficultyOptionsClass)
     {
-        for(int i=0;i< DifficultyButtonScripts.Count;i++)
+        for (int i = 0; i < DifficultyButtonScripts.Count; i++)
         {
             DifficultyButtonScripts[i].UpdateBox(GetDifficultyValueFromID(i, currentDifficultyOptionsClass));
         }
@@ -339,7 +335,7 @@ public class OptionsMenuScript : MonoBehaviour
     //The IDs here corresponds to the buttons position in the list
     private float GetDifficultyValueFromID(int ID, SaveManager.DifficultyOptionsClass currentDifficultyOptionsClass)
     {
-        switch(ID)
+        switch (ID)
         {
             case 0:
                 return currentDifficultyOptionsClass.EnemyHPmultiplier;
@@ -361,7 +357,7 @@ public class OptionsMenuScript : MonoBehaviour
                 return currentDifficultyOptionsClass.AffinityMultiplier;
             case 9:
                 return currentDifficultyOptionsClass.SkillCoinMultiplier;
-            
+
         }
         return 0;
     }
@@ -371,7 +367,7 @@ public class OptionsMenuScript : MonoBehaviour
         switch (ID)
         {
             case 0:
-                 currentDifficultyOptionsClass.EnemyHPmultiplier = newvalue;
+                currentDifficultyOptionsClass.EnemyHPmultiplier = newvalue;
                 break;
             case 1:
                 currentDifficultyOptionsClass.EnemyDmgmultiplier = newvalue;

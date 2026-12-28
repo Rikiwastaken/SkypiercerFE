@@ -35,6 +35,7 @@ public class UselessScriptFinder : EditorWindow
         public string path;
         public System.Type type;
         public List<Scene> sceneswhereused;
+        public List<string> sceneswhereusedNames;
     }
 
     private List<ScriptInfo> FindUnusedScripts()
@@ -57,7 +58,7 @@ public class UselessScriptFinder : EditorWindow
             if (type == null)
                 continue; // No class or compile error
 
-            ScriptList.Add(new ScriptInfo() { name = type.FullName, type = type, path = path, sceneswhereused = new List<Scene>() });
+            ScriptList.Add(new ScriptInfo() { name = type.FullName, type = type, path = path, sceneswhereused = new List<Scene>(), sceneswhereusedNames = new List<string>() });
         }
 
 
@@ -78,6 +79,7 @@ public class UselessScriptFinder : EditorWindow
                 if (obj != null)
                 {
                     script.sceneswhereused.Add(scene);
+                    script.sceneswhereusedNames.Add(path);
                 }
             }
         }
@@ -164,11 +166,14 @@ public class UselessScriptFinder : EditorWindow
             List<ScriptInfo> finalresult = new List<ScriptInfo>();
             foreach (ScriptInfo script in scriptinfo)
             {
+                ScriptInfo moddedScriptInfo = new ScriptInfo() { name = script.name, path = script.path, sceneswhereusedNames = script.sceneswhereusedNames, type = script.type };
+
                 if (script.sceneswhereused == null || script.sceneswhereused.Count == 0)
                 {
-                    finalresult.Add(script);
+
                     Debug.Log("Script " + script.name + " is never used anywhere. It has the following path:\n" + script.path);
                 }
+                finalresult.Add(moddedScriptInfo);
             }
 
             SaveResults(finalresult);

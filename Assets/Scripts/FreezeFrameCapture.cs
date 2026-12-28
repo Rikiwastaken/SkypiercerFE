@@ -217,7 +217,7 @@ public class FreezeFrameCapture : MonoBehaviour
         InitializeControls();
         ResetUIState();
         TimeSafeguard = Time.time + 15f;
-        MusicManager.instance.PlayLevelUpJingle();
+        // MusicManager.instance.PlayLevelUpJingle();
         if (fullfreezeframecoroutine != null)
         {
             StopCoroutine(fullfreezeframecoroutine);
