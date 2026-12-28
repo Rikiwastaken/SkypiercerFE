@@ -12,6 +12,7 @@ public class ActivatedTileIcon : MonoBehaviour
 
     private GridSquareScript SelectedTile;
     private GridSquareScript LockedSelectedTile;
+    private Animator SelectedImageAnim;
 
     private float baseYSelected;
     private float baseYLocked;
@@ -24,6 +25,7 @@ public class ActivatedTileIcon : MonoBehaviour
         _ActionsMenu = ActionsMenu.instance;
         baseYSelected = SelectedImage.transform.position.y;
         baseYLocked = LockedSelectedImage.transform.position.y;
+        SelectedImageAnim = SelectedImage.GetComponent<Animator>();
     }
 
     // Update is called once per frame
@@ -62,6 +64,26 @@ public class ActivatedTileIcon : MonoBehaviour
                 }
 
             }
+
+
+            if (SelectedImageAnim != null)
+            {
+                bool AnimOpenBool = SelectedImageAnim.GetBool("Open");
+                bool IsUnitOnSelectedTile = GridScript.GetUnit(SelectedTile);
+
+                if (IsUnitOnSelectedTile && !AnimOpenBool)
+                {
+                    SelectedImageAnim.SetBool("Open", true);
+                }
+
+                if (!IsUnitOnSelectedTile && AnimOpenBool)
+
+                    if (AnimOpenBool != IsUnitOnSelectedTile)
+                    {
+                        SelectedImageAnim.SetBool("Open", false);
+                    }
+            }
+
         }
 
 
@@ -104,7 +126,7 @@ public class ActivatedTileIcon : MonoBehaviour
                     LockedSelectedImage.SetActive(true);
                 }
 
-                LockedSelectedImage.transform.rotation = Quaternion.Euler(LockedSelectedImage.transform.rotation.eulerAngles - new Vector3(0f, rotationperframe, 0f));
+                //LockedSelectedImage.transform.rotation = Quaternion.Euler(LockedSelectedImage.transform.rotation.eulerAngles - new Vector3(0f, rotationperframe, 0f));
             }
             else
             {
