@@ -43,6 +43,50 @@
             "characterindex": 6,
             "ImageToShow": 0,
             "musictoplay": 0
+        },
+        {
+            "text": "Yeah, let's take her out!",
+            "CameraDestination": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "characterindex": 10,
+            "ImageToShow": 0,
+            "musictoplay": 0
+        },
+        {
+            "text": "Gwenie?! What are you doing here?!",
+            "CameraDestination": {
+                "x": 17.0,
+                "y": 0.0,
+                "z": 12.0
+            },
+            "characterindex": 11,
+            "ImageToShow": 0,
+            "musictoplay": 0
+        },
+        {
+            "text": "I'm with them, now, Sis!",
+            "CameraDestination": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "characterindex": 10,
+            "ImageToShow": 0,
+            "musictoplay": 0
+        },
+        {
+            "text": "What? Why? Forget it, we'll take later.",
+            "CameraDestination": {
+                "x": 17.0,
+                "y": 0.0,
+                "z": 12.0
+            },
+            "characterindex": 11,
+            "ImageToShow": 0,
+            "musictoplay": 0
         }
     ]
 }

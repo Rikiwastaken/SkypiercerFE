@@ -1,7 +1,7 @@
 {
     "Dialogue": [
         {
-            "text": "We're here ! Is everything fine ?",
+            "text": "We're here ! Is everything fine?",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -12,7 +12,7 @@
             "musictoplay": 0
         },
         {
-            "text": "Nice job, Elwyn and Lea. You even managed to make him fight. Impressive.",
+            "text": "Nice job, Elwyn and Lea!",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -23,13 +23,35 @@
             "musictoplay": 0
         },
         {
-            "text": "Yeah, keep talking...",
+            "text": "Hey, I'm here too!",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
                 "z": 0.0
             },
             "characterindex": 0,
+            "ImageToShow": 0,
+            "musictoplay": 0
+        },
+        {
+            "text": "Ah, right...",
+            "CameraDestination": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "characterindex": 3,
+            "ImageToShow": 0,
+            "musictoplay": 0
+        },
+        {
+            "text": "Let's just focus on the fight for now. We can talk later.",
+            "CameraDestination": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "characterindex": 2,
             "ImageToShow": 0,
             "musictoplay": 0
         }

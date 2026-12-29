@@ -4,6 +4,7 @@
 
 - bouton pour montrer les ennemis marche pas
 - En affichant les météo, le logo peut apparaître en dehors de la zone concernée.
+- Rework Cross' sprite to be beattiful
 
 ## Ideas
 
@@ -14,6 +15,7 @@
 - Pour le verre: faire un sahder avec un  "effet de fresnel" et jouer avec l'indice de réfractions
 - Faire un flowchart
 - Faire des user stories ?! (l'IA peut comparer au flow chart)
+- Faire un outil qui transforme les JSON de dialogue en typst
 
 ## System 
 

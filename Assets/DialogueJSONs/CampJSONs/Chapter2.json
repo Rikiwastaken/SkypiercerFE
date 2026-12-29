@@ -1,7 +1,7 @@
 {
     "Dialogue": [
         {
-            "text": "Home sweet home ! I'm exhausted.",
+            "text": "Home sweet home! I'm exhausted.",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -23,7 +23,7 @@
             "musictoplay": -1
         },
         {
-            "text": "Can you believe it ? We just met THE Mir. Sorak and Lyv talk about him all the time.",
+            "text": "Can you believe it? We just met THE Mir. Sorak and Lyv talk about him all the time.",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,

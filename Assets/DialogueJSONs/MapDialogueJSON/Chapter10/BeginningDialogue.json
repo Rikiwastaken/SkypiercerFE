@@ -1,24 +1,13 @@
 {
     "Dialogue": [
         {
-            "text": "Is this supposed to be an abandoned mine ? Is it under the ruins?",
+            "text": "Is this the place?",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
                 "z": 0.0
             },
             "characterindex": 0,
-            "ImageToShow": 0,
-            "musictoplay": 0
-        },
-        {
-            "text": "When was last time Mir came here...",
-            "CameraDestination": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-            },
-            "characterindex": 9,
             "ImageToShow": 0,
             "musictoplay": 0
         },
@@ -45,7 +34,7 @@
             "musictoplay": 0
         },
         {
-            "text": "I knew we shouldn't have stopped for lunch... This time I'll be serious!",
+            "text": "I knew we shouldn't have stopped for lunch... This time I'll be serious! Wait, Mir's not with them anymore! This will be free!",
             "CameraDestination": {
                 "x": 4.0,
                 "y": 0.0,

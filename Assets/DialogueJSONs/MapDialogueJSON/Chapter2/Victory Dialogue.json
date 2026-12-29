@@ -1,7 +1,7 @@
 {
     "Dialogue": [
         {
-            "text": "It's finally open ! Let's see...",
+            "text": "It's finally open! Let's see...",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -100,7 +100,7 @@
             "musictoplay": 0
         },
         {
-            "text": "We are supposed to find a stone in a crumbled ruin ?",
+            "text": "We are supposed to find a stone in a crumbled ruin?",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -111,7 +111,7 @@
             "musictoplay": 0
         },
         {
-            "text": "Hold on. Sorak, Lea, can you lift this rock please ?",
+            "text": "Hold on. Sorak, Lea, can you lift this rock please?",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -133,7 +133,7 @@
             "musictoplay": 0
         },
         {
-            "text": "Come on, Sir. Let's just do it.",
+            "text": "Come on, Sorak. Let's just do it.",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -155,7 +155,7 @@
             "musictoplay": 0
         },
         {
-            "text": "There ! Some kind of glowing crystal.",
+            "text": "There! Some kind of glowing crystal.",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -177,7 +177,7 @@
             "musictoplay": 0
         },
         {
-            "text": "What ? How did you know ?",
+            "text": "What? How did you know?",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -210,7 +210,7 @@
             "musictoplay": 0
         },
         {
-            "text": "What do you mean you knew ?",
+            "text": "What do you mean you knew?",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,

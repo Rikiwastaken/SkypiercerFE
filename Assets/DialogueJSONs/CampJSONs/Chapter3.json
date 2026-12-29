@@ -45,7 +45,7 @@
             "musictoplay": -1
         },
         {
-            "text": "You made it through the caves, Sieg! You still convinced going up the mountains was less dangerous? ",
+            "text": "You made it through the caves, Sieg! Are you still convinced going up the mountains is less dangerous? ",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -56,7 +56,7 @@
             "musictoplay": -1
         },
         {
-            "text": "Let's just say I am glad Zack and his friends found me. But look at all this I picked up down there!",
+            "text": "Let's just say I am glad Zack and his friends found me. Honestly, if it weren't for the machines, it would have been fine. But look at all this I picked up down there!",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -89,7 +89,7 @@
             "musictoplay": -1
         },
         {
-            "text": "Here it is, but I have to ask. Couldn't you get it yourself? It looks like you had a pretty good idea of the layout of the ruins.",
+            "text": "Here it is. Couldn't you get it yourself?",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -155,7 +155,7 @@
             "musictoplay": -1
         },
         {
-            "text": "I need to see Darius Albarn. More than half of the village left in the draft a few days ago. This can't go on. There is barely anyone left.",
+            "text": "I need to see Darius Albarn. More than half of the village left in the draft a few days ago. This can't go on. There is barely anyone left appart from the children.",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -166,7 +166,7 @@
             "musictoplay": -1
         },
         {
-            "text": "As Sieg said, the only safe way to leave Landfall Crater is through the mountain path. I need your help to dispatch any pluvials there. I could do it alone, but it would take much longer.",
+            "text": "The \"only\" safe way to leave Landfall Crater is through the mountain path. I need your help to dispatch any pluvials there. I could do it alone, but it would take much longer.",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -232,7 +232,7 @@
             "musictoplay": -1
         },
         {
-            "text": "I will come with you guys too. After all, I told Kira would only be gone for a day or two and it has been more than a week. She must be worried sick.",
+            "text": "I will come with you guys too. After all, I told Kira I would only be gone for a day or two and it has been more than a week. She must be worried sick.",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,

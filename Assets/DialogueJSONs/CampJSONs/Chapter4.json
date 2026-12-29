@@ -12,7 +12,7 @@
             "musictoplay": 5
         },
         {
-            "text": "Fine? How the heck do you think we could be fine. Granpa... The Village... They're gone...",
+            "text": "Fine? How the heck do you think we could be fine. Granpa... The kids... The Village... They're gone...",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -45,7 +45,7 @@
             "musictoplay": -1
         },
         {
-            "text": "I know, alright! I screwed up. I didn't think it would blow so soon...",
+            "text": "What do you know? I didn't think it would blow so soon...",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -111,7 +111,7 @@
             "musictoplay": 1
         },
         {
-            "text": "What did you just say?",
+            "text": "What?",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -133,7 +133,7 @@
             "musictoplay": -1
         },
         {
-            "text": "Why? Why would they blow up the whole village. As if we care for some old ruins. We could have given them anything they wanted. Who would do this?",
+            "text": "Why? Why would they blow up the whole village? As if we care for some old ruins. We could have given them anything they wanted. Who would do this?",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -166,7 +166,7 @@
             "musictoplay": -1
         },
         {
-            "text": "That crystal, the Xenolith. It holds more power than you think. But that power is now in our hands and it might be what we need to stop them.",
+            "text": "That crystal, the Xenolith. That's what they were looking for.",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -177,7 +177,7 @@
             "musictoplay": -1
         },
         {
-            "text": "Let me go with you.",
+            "text": "Let me help you.",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -210,7 +210,7 @@
             "musictoplay": -1
         },
         {
-            "text": "I see... Then we will do this together. How about the rest of you?",
+            "text": "I see... What about the rest of you?",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -265,7 +265,7 @@
             "musictoplay": -1
         },
         {
-            "text": "Occidens. Darius needs to be informed of what happened, and I need to cash in some favors. We'll be going through the Drenched Plains tomorrow. Get some rest.",
+            "text": "Still Occidens. Darius needs to be informed of what happened, and I need to cash in some favors. We'll be going through the Drenched Plains tomorrow. Get some rest.",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,

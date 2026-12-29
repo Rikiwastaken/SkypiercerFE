@@ -1,7 +1,7 @@
 {
     "Dialogue": [
         {
-            "text": "Let's take care of these pluvials !",
+            "text": "Let's take care of these pluvials!",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -12,7 +12,7 @@
             "musictoplay": 0
         },
         {
-            "text": "Zack, it looks like some of them have skill we can copy ! Let's try it out !",
+            "text": "Zack, it looks like some of them have skill we can copy! Let's try it out!",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,

@@ -23,7 +23,7 @@
             "musictoplay": 0
         },
         {
-            "text": "You there, at the entrance! ",
+            "text": "You there, at the entrance!",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -34,7 +34,7 @@
             "musictoplay": 0
         },
         {
-            "text": "Huh? Where did that come from.",
+            "text": "Huh? Where did that come from?",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,

@@ -1,7 +1,7 @@
 {
     "Dialogue": [
         {
-            "text": "Teacher, are you alright ?",
+            "text": "Lyv, are you alright?",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -12,7 +12,7 @@
             "musictoplay": 0
         },
         {
-            "text": "Lea, Elwyn, oh and even Zack ? I knew you had it in you.",
+            "text": "Lea, Elwyn, oh and even Zack? I knew you had it in you!",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -23,7 +23,7 @@
             "musictoplay": 0
         },
         {
-            "text": "No time to be joking. I'll show you how you dismantle a machine !",
+            "text": "Yeah, well when push comes to shove, we can't just sit around, right?",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,

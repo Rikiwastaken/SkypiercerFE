@@ -23,7 +23,7 @@
             "musictoplay": 9
         },
         {
-            "text": "Yes, Elder, thanks to the kids. And so are most of the villagers.",
+            "text": "Yes, Elder, thanks to the kids. And so are most of the villagers. It's noting a bit of healing can't fix.",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -56,7 +56,7 @@
             "musictoplay": 0
         },
         {
-            "text": "Sir Mir, what are you doing in our remote village ?",
+            "text": "Sir Mir, what are you doing in our remote village?",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -89,7 +89,7 @@
             "musictoplay": 0
         },
         {
-            "text": "What kind of artifact ? I know my way around machines. If it's broken I might be able to fix it.",
+            "text": "The kind of artifact that machines would be programmed to protect?",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -100,7 +100,7 @@
             "musictoplay": 0
         },
         {
-            "text": "Really ? Then why don't you and your friends fetch it for me ?",
+            "text": "Kind of. That's why I'd like you to fetch it for me.",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -122,7 +122,7 @@
             "musictoplay": 0
         },
         {
-            "text": "Sir Mir, are you sure about him ? He is not our brightest student. I don't even think he qualifies as a student, seeing how he ditches every training sessions.",
+            "text": "Sir Mir, are you sure about him ? He is not our brightest student. I don't even think he qualifies as a student, seeing how he ditches every class.",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -166,7 +166,7 @@
             "musictoplay": 0
         },
         {
-            "text": "Hold on, I don't want any part in this. If you're so strong without any Blades, then it must mean you're a beast with one. You don't need us at all.",
+            "text": "Hold on, I don't want any part in this. If you're so strong without any Blades, then you must be a beast with one. You don't need us at all.",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -177,7 +177,7 @@
             "musictoplay": 0
         },
         {
-            "text": "True, but I'm weary.",
+            "text": "True, but I'm weary. You, know, travelling around the world and all.",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -188,7 +188,7 @@
             "musictoplay": 0
         },
         {
-            "text": "Then do it tomorrow. I don't want to go on a school trip with him. Are all master hunters suck lazy fu- ",
+            "text": "Then do it tomorrow. I don't want to go on a school trip with him, you lazy fu- ",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -199,7 +199,7 @@
             "musictoplay": 0
         },
         {
-            "text": "Talk with respect !",
+            "text": "Be respectful!",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -210,7 +210,7 @@
             "musictoplay": 0
         },
         {
-            "text": "You're a stubborn one, aren't you ? Fine then how about this : if you go, you'll be in charge. Sorak, Lyv, you'll have to listen to him.",
+            "text": "You're a stubborn one, aren't you? Fine then how about this: if you go, you'll be in charge. Sorak, Lyv, you'll have to listen to him.",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -221,7 +221,7 @@
             "musictoplay": 0
         },
         {
-            "text": "You want us to have him lead us into battle ? But he doesn't have any experience ?",
+            "text": "You want us to have him lead us into battle? It's a death sentence!",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -232,7 +232,7 @@
             "musictoplay": 0
         },
         {
-            "text": "Sorak, how many Blades types can you wield ? 1, maybe 2 ? This kid can use 7, and without any real training.",
+            "text": "He did an ok job against those machines. I think he can handle it. He has potential.",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -254,7 +254,7 @@
             "musictoplay": 0
         },
         {
-            "text": "You know what ? You're on ! So just shut you trap, Sorak ! Let's go, everyone !",
+            "text": "You know what? You're on! So just shut you trap, Sorak! That's an order! Let's go, everyone!",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -276,7 +276,7 @@
             "musictoplay": 0
         },
         {
-            "text": "Hey, because of him we were not conscripted like the others, so let's just be grateful and follow him.",
+            "text": "Thanks to him we escaped the conscription, so let's just be grateful and follow him.",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,

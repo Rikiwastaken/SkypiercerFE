@@ -1,7 +1,7 @@
 {
     "Dialogue": [
         {
-            "text": "Help !",
+            "text": "What is going on?",
             "CameraDestination": {
                 "x": 15.0,
                 "y": 0.0,
@@ -12,18 +12,7 @@
             "musictoplay": 0
         },
         {
-            "text": "Stay behind us !",
-            "CameraDestination": {
-                "x": 10.0,
-                "y": 0.0,
-                "z": 5.0
-            },
-            "characterindex": 3,
-            "ImageToShow": 0,
-            "musictoplay": 0
-        },
-        {
-            "text": "We'll protect you.",
+            "text": " Are all the children safe inside?",
             "CameraDestination": {
                 "x": 19.0,
                 "y": 0.0,
@@ -34,7 +23,51 @@
             "musictoplay": 0
         },
         {
-            "text": "What's going on ? Is the village under attack ?",
+            "text": "Yes, now you lot get in there too.",
+            "CameraDestination": {
+                "x": 10.0,
+                "y": 0.0,
+                "z": 5.0
+            },
+            "characterindex": 3,
+            "ImageToShow": 0,
+            "musictoplay": 0
+        },
+        {
+            "text": "No, we'll help you drive them back!",
+            "CameraDestination": {
+                "x": 15.0,
+                "y": 0.0,
+                "z": 6.0
+            },
+            "characterindex": 51,
+            "ImageToShow": 0,
+            "musictoplay": 0
+        },
+        {
+            "text": "You idiots! Stay behind us !",
+            "CameraDestination": {
+                "x": 10.0,
+                "y": 0.0,
+                "z": 5.0
+            },
+            "characterindex": 3,
+            "ImageToShow": 0,
+            "musictoplay": 0
+        },
+        {
+            "text": "We mustn't let them get inside.",
+            "CameraDestination": {
+                "x": 19.0,
+                "y": 0.0,
+                "z": 7.0
+            },
+            "characterindex": 4,
+            "ImageToShow": 0,
+            "musictoplay": 0
+        },
+        {
+            "text": "What's going on ? Is the village under attack?",
             "CameraDestination": {
                 "x": 14.0,
                 "y": 0.0,
@@ -45,7 +78,7 @@
             "musictoplay": 0
         },
         {
-            "text": "It looks like the old stuff you're always tinkering with, except it's usually not moving as much.",
+            "text": "They are machines! Zack, what did you make this time?",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -56,7 +89,7 @@
             "musictoplay": 0
         },
         {
-            "text": "You are almost right. It's machines from the underground complex.",
+            "text": "No, these are from the underground complex.",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -67,7 +100,7 @@
             "musictoplay": 0
         },
         {
-            "text": "The old ruins ? But they are sealed... Never mind that. Why are they attacking us ?",
+            "text": "The old ruins ? But they are sealed... Never mind that. We have to help Lyv and Sorak!",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -78,7 +111,7 @@
             "musictoplay": 0
         },
         {
-            "text": "They are an auto-defense mechanism. It looks like someone unsealed the ruins. Let's go, i'll give you a hand.",
+            "text": "Agreed. I'll give you a hand.",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,

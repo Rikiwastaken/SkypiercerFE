@@ -45,7 +45,7 @@
             "musictoplay": 0
         },
         {
-            "text": "Who ?",
+            "text": "Who?",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -67,7 +67,7 @@
             "musictoplay": 0
         },
         {
-            "text": "Who the heck are you ?",
+            "text": "Who the heck are you?",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -89,7 +89,7 @@
             "musictoplay": 0
         },
         {
-            "text": "Where are all the villagers? What did you do ?",
+            "text": "Where are all the villagers? What did you do?",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -122,7 +122,7 @@
             "musictoplay": 0
         },
         {
-            "text": "How about you try instead of running your mouth?",
+            "text": "Very well, then. Show me what you're made of.",
             "CameraDestination": {
                 "x": 13.0,
                 "y": 0.0,
@@ -166,7 +166,7 @@
             "musictoplay": 0
         },
         {
-            "text": "I know, but still...",
+            "text": "I know, I like plundering and stuff, but still...",
             "CameraDestination": {
                 "x": 5.0,
                 "y": 0.0,

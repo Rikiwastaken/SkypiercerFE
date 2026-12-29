@@ -1,7 +1,7 @@
 {
     "Dialogue": [
         {
-            "text": "Hold on, what's that ?",
+            "text": "Hold on, what's that?",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -23,7 +23,7 @@
             "musictoplay": 0
         },
         {
-            "text": "GRANPA !",
+            "text": "GRANPA!",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -34,7 +34,7 @@
             "musictoplay": 0
         },
         {
-            "text": "What the hell is this ?",
+            "text": "What the hell is this?",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -56,7 +56,7 @@
             "musictoplay": 0
         },
         {
-            "text": "Get ahold of yourselves ! The blast will catch up to us soon, we have to get to the top of the mountain !",
+            "text": "Get ahold of yourselves! The blast will catch up to us soon, we have to get to the top of the mountain!",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,

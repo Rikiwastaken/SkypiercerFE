@@ -23,7 +23,7 @@
             "musictoplay": 0
         },
         {
-            "text": "Do you guys hear something?",
+            "text": "Did you guys say something?",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -34,7 +34,7 @@
             "musictoplay": 0
         },
         {
-            "text": "Heed my voice",
+            "text": "Heed my voice!",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -45,7 +45,7 @@
             "musictoplay": 0
         },
         {
-            "text": "He is speaking through the speakers.",
+            "text": "He is talking through the speakers.",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,
@@ -67,7 +67,7 @@
             "musictoplay": 0
         },
         {
-            "text": "I need your help! There are haywire machines in my junkyard, and they are attacking me! I need you to help me fight them off!",
+            "text": "I need your help! There are haywire machines in my estate, and they are attacking me! I need you to help me fight them off!",
             "CameraDestination": {
                 "x": 0.0,
                 "y": 0.0,

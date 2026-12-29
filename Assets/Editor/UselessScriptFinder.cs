@@ -9,6 +9,7 @@ using UnityEngine.SceneManagement;
 public class UselessScriptFinder : EditorWindow
 {
     private string SceneFolder = "Assets/Scenes";
+    private string PrefabFolder = "Assets";
 
     private string ResultJSON = "";
 
@@ -83,6 +84,30 @@ public class UselessScriptFinder : EditorWindow
                 }
             }
         }
+
+        /*
+        // cycle through prefabs to find if script are used or not
+        string[] prefabsGUIDs = UnityEditor.AssetDatabase.FindAssets("t:Prefab", new[] { PrefabFolder });
+
+        foreach (string guid in sceneGUIDs)
+        {
+            string path = UnityEditor.AssetDatabase.GUIDToAssetPath(guid);
+
+            GameObject Prefab = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(path, UnityEditor.SceneManagement.OpenSceneMode.Single);
+
+            foreach (ScriptInfo script in ScriptList)
+            {
+                System.Type typeToUse = script.type;
+                UnityEngine.Object obj = UnityEngine.Object.FindAnyObjectByType(typeToUse, FindObjectsInactive.Include);
+
+                if (obj != null)
+                {
+                    script.sceneswhereused.Add(scene);
+                    script.sceneswhereusedNames.Add(path);
+                }
+            }
+        }
+        */
 
         return ScriptList;
 
