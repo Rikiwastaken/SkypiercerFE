@@ -4,7 +4,6 @@
 
 - bouton pour montrer les ennemis marche pas
 - En affichant les météo, le logo peut apparaître en dehors de la zone concernée.
-- Rework Cross' sprite to be beattiful
 
 ## Ideas
 
