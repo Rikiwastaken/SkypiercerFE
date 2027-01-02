@@ -246,35 +246,33 @@ public class WeatherManager : MonoBehaviour
 
             foreach (List<GridSquareScript> group in sunnytilesgroups)
             {
-                Vector2 averageposition = new Vector2();
+
                 foreach (GridSquareScript tile in group)
                 {
                     tile.WeatherColorSprite.color = SunnyTileColor;
-                    averageposition += tile.GridCoordinates;
                 }
-                averageposition = averageposition / group.Count;
+                Vector2 averageposition = GetGroupCenter(group);
                 currentspriteusedID = ManageSpriteGOList(currentspriteusedID, SunnySprite, averageposition, group.Count);
             }
             foreach (List<GridSquareScript> group in cloudytilesgroups)
             {
-                Vector2 averageposition = new Vector2();
+
                 foreach (GridSquareScript tile in group)
                 {
                     tile.WeatherColorSprite.color = CloudyTileColor;
-                    averageposition += tile.GridCoordinates;
                 }
-                averageposition = averageposition / group.Count;
+                Vector2 averageposition = GetGroupCenter(group);
                 currentspriteusedID = ManageSpriteGOList(currentspriteusedID, CloudySprite, averageposition, group.Count);
             }
             foreach (List<GridSquareScript> group in rainytilesgroups)
             {
-                Vector2 averageposition = new Vector2();
+
                 foreach (GridSquareScript tile in group)
                 {
                     tile.WeatherColorSprite.color = rainyTileColor;
-                    averageposition += tile.GridCoordinates;
+
                 }
-                averageposition = averageposition / group.Count;
+                Vector2 averageposition = GetGroupCenter(group);
                 currentspriteusedID = ManageSpriteGOList(currentspriteusedID, RainySprite, averageposition, group.Count);
             }
         }
@@ -380,6 +378,33 @@ public class WeatherManager : MonoBehaviour
         }
     }
 
+    private Vector2 GetGroupCenter(List<GridSquareScript> group)
+    {
+        Vector2 averagePosition = Vector2.zero;
+
+        foreach (GridSquareScript tile in group)
+        {
+            averagePosition += tile.GridCoordinates;
+        }
+
+        averagePosition /= group.Count;
+
+        GridSquareScript closestTile = group[0];
+        float closestDistance = float.MaxValue;
+
+        foreach (GridSquareScript tile in group)
+        {
+            float distance = Vector2.Distance(tile.GridCoordinates, averagePosition);
+
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                closestTile = tile;
+            }
+        }
+
+        return closestTile.GridCoordinates;
+    }
 
     public void GetLustRandomSkill(UnitScript.Character Char)
     {

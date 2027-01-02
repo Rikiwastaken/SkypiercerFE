@@ -21,7 +21,6 @@
 - pour les structures de données check les serialazable objects -> pas sur finalement
 
 limiter le nombre de getcomponent
-calculer les dégats infligé et le hit rate une fois seulement.
 scanner uniquement les unités concernées et pas toutes les unités.
 
 - Utiliser des textures metalliques et roughness pour les persos
