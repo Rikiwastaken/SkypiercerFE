@@ -115,6 +115,7 @@ public class BattleInfotext : MonoBehaviour
     [SerializeField] private Sprite ZackGear;
     [SerializeField] private Sprite KiraGear;
     [SerializeField] private Sprite GaleGear;
+    [SerializeField] private Sprite NeutralGear;
     [SerializeField] private float GearRotationPerSecond;
 
     private void Awake()
@@ -342,7 +343,7 @@ public class BattleInfotext : MonoBehaviour
 
                     bool isplayable = selectedunitCharacter.affiliation.ToLower() == "playable";
 
-                    Sprite GearspriteToUse = EmptySprite;
+                    Sprite GearspriteToUse = NeutralGear;
                     if (isplayable)
                     {
 
