@@ -46,6 +46,7 @@ public class ActionsMenu : MonoBehaviour
     [SerializeField] private Sprite EmptySprite;
 
     private GridScript GridScript;
+    private WeatherManager _WeatherManager;
 
     public List<GameObject> targetlist;
 
@@ -106,6 +107,7 @@ public class ActionsMenu : MonoBehaviour
         _PrevTargetAction = InputSystem.actions.FindAction("PreviousTarget");
         _MovementAction = InputSystem.actions.FindAction("Movement");
         GridScript = GridScript.instance;
+        _WeatherManager = GridScript.GetComponent<WeatherManager>();
         cameraScriptV2 = cameraScriptV2.instance;
         attackTurnScript = FindAnyObjectByType<AttackTurnScript>();
         BaseButtonColor = transform.GetChild(0).GetComponent<Button>().colors.normalColor;
@@ -2620,15 +2622,30 @@ public class ActionsMenu : MonoBehaviour
 
         if (DecreaseDurability)
         {
+
+
+
+
             equipment weapon = AttackerUS.GetFirstWeapon();
             if (weapon.Maxuses > 0)
             {
-                weapon.Currentuses--;
+                int DurabilityDamage = 1;
                 if (AttackerUS.GetSkill(68))//Violent Misuse
                 {
                     AttackerSkillTriggers.Add(68);
-                    weapon.Currentuses--;
+                    DurabilityDamage *= 2;
                 }
+                //Wrath Rain
+                if (AttackerUS.UnitCharacteristics.currentTile.RemainingRainTurns > 0 && _WeatherManager.RainType == 4)
+                {
+                    DurabilityDamage *= 2;
+                }
+                weapon.Currentuses -= DurabilityDamage;
+                if (weapon.Currentuses < 0)
+                {
+                    weapon.Currentuses = 0;
+                }
+
             }
             if (weapon.Currentuses <= 0)
             {
@@ -2863,12 +2880,31 @@ public class ActionsMenu : MonoBehaviour
         GridSquareScript targetTile = null;
 
 
+        if (GridScript == null)
+        {
+            GridScript = GridScript.instance;
+        }
+
+        if (_WeatherManager == null)
+        {
+
+            _WeatherManager = GridScript.GetComponent<WeatherManager>();
+        }
 
 
+
+        bool IsPrideRainActiveForTarget = false;// Pride Rain
+
+
+        bool IsPrideRainActiveForUnit = charunit.currentTile.RemainingRainTurns > 0 && _WeatherManager.RainType == 2;
 
 
         float baseweapondamage = unit.GetComponent<UnitScript>().GetFirstWeapon().BaseDamage;
         float basestatdamage = charunit.AjustedStats.Strength + UnitSkillBonus.Strength;
+        if (IsPrideRainActiveForUnit)
+        {
+            basestatdamage = charunit.AjustedStats.Defense + UnitSkillBonus.Defense;
+        }
         float basestatdef = 0;
 
         float damagebonus = 0f;
@@ -2879,16 +2915,22 @@ public class ActionsMenu : MonoBehaviour
             chartarget = target.UnitCharacteristics;
             targetTile = chartarget.currentTile;
 
+            IsPrideRainActiveForTarget = chartarget.currentTile.RemainingRainTurns > 0 && _WeatherManager.RainType == 2;
 
 
+            basestatdef = chartarget.AjustedStats.Strength + TargetSkillBonus.Strength;
             if (target.GetSkill(69)) // Redirection
             {
                 basestatdef = chartarget.AjustedStats.Resistance + TargetSkillBonus.Resistance;
             }
-            else
+            if (IsPrideRainActiveForTarget)
             {
-                basestatdef = chartarget.AjustedStats.Defense + TargetSkillBonus.Defense;
+                if (target.GetSkill(69)) // Redirection
+                {
+                    basestatdef = chartarget.AjustedStats.Psyche + TargetSkillBonus.Psyche;
+                }
             }
+
 
         }
         else
@@ -2897,10 +2939,17 @@ public class ActionsMenu : MonoBehaviour
         }
 
 
+
         if (charunit.telekinesisactivated)
         {
             baseweapondamage = baseweapondamage * 0.75f;
+
             basestatdamage = charunit.AjustedStats.Psyche + UnitSkillBonus.Psyche;
+            if (IsPrideRainActiveForUnit)
+            {
+                basestatdamage = charunit.AjustedStats.Resistance + UnitSkillBonus.Resistance;
+            }
+
             if (target != null)
             {
                 if (target.GetSkill(69)) // Redirection
@@ -2911,8 +2960,20 @@ public class ActionsMenu : MonoBehaviour
                 {
                     basestatdef = chartarget.AjustedStats.Resistance + TargetSkillBonus.Resistance;
                 }
+                if (IsPrideRainActiveForTarget)
+                {
+                    if (target.GetSkill(69)) // Redirection
+                    {
+                        basestatdef = chartarget.AjustedStats.Strength + TargetSkillBonus.Strength;
+                    }
+                    else
+                    {
+                        basestatdef = chartarget.AjustedStats.Psyche + TargetSkillBonus.Psyche;
+                    }
+                }
 
             }
+
 
         }
 
@@ -2925,9 +2986,23 @@ public class ActionsMenu : MonoBehaviour
         if (unit.GetFirstWeapon().Name.ToLower().Contains("reshine"))
         {
             basestatdamage = charunit.AjustedStats.Psyche + UnitSkillBonus.Psyche;
+            if (IsPrideRainActiveForUnit)
+            {
+                basestatdamage = charunit.AjustedStats.Resistance + UnitSkillBonus.Resistance;
+            }
+
+
             if (target != null)
             {
-                basestatdef = Mathf.Min(chartarget.AjustedStats.Defense + TargetSkillBonus.Defense, chartarget.AjustedStats.Resistance + TargetSkillBonus.Resistance);
+                if (IsPrideRainActiveForTarget)
+                {
+                    basestatdef = Mathf.Min(chartarget.AjustedStats.Strength + TargetSkillBonus.Strength, chartarget.AjustedStats.Psyche + TargetSkillBonus.Psyche);
+                }
+                else
+                {
+                    basestatdef = Mathf.Min(chartarget.AjustedStats.Defense + TargetSkillBonus.Defense, chartarget.AjustedStats.Resistance + TargetSkillBonus.Resistance);
+                }
+
             }
         }
 
@@ -2937,7 +3012,15 @@ public class ActionsMenu : MonoBehaviour
 
         if (unit.GetFirstWeapon().type.ToLower() == "shield" && unit.GetFirstWeapon().Modifier != null && unit.GetFirstWeapon().Modifier.ToLower() == "spiked")
         {
-            unitbasedamage += (charunit.AjustedStats.Defense + UnitSkillBonus.Defense) / 2f;
+            if (IsPrideRainActiveForUnit)
+            {
+                unitbasedamage += (charunit.AjustedStats.Strength + UnitSkillBonus.Strength) / 2f;
+            }
+            else
+            {
+                unitbasedamage += (charunit.AjustedStats.Defense + UnitSkillBonus.Defense) / 2f;
+            }
+
         }
 
         if (unit.GetFirstWeapon().type.ToLower() == "greatsword")
@@ -3019,6 +3102,12 @@ public class ActionsMenu : MonoBehaviour
 
         int baseweapondamage = unit.GetFirstWeapon().BaseDamage;
         int basestatdamage = (int)charunit.AjustedStats.Psyche + UnitSkillBonus.Psyche;
+        if (charunit.currentTile.RemainingRainTurns > 0 && _WeatherManager.RainType == 2) // pride rain
+        {
+            basestatdamage = (int)charunit.AjustedStats.Resistance + UnitSkillBonus.Resistance;
+        }
+
+
 
 
         if (charunit.telekinesisactivated)
@@ -3105,32 +3194,54 @@ public class ActionsMenu : MonoBehaviour
 
         int SpeedDiff = unitbasespeed - targetbasespeed;
 
-        if (unit.GetSkill(39) && !target.GetSkill(39)) // Thousand Needles
+
+        bool IsUnitOnSlothRainTile = false;
+        bool IsTargetOnSlothRainTile = false;
+        if (_WeatherManager.RainType == 6) // Sloth Rain
+        {
+            if (charunit.currentTile != null && charunit.currentTile.RemainingRainTurns > 0)
+            {
+                IsUnitOnSlothRainTile = true;
+            }
+            if (chartarget.currentTile != null && chartarget.currentTile.RemainingRainTurns > 0)
+            {
+                IsTargetOnSlothRainTile = true;
+            }
+        }
+
+
+
+        if (unit.GetSkill(39) && !target.GetSkill(39) && !IsUnitOnSlothRainTile) // Thousand Needles
         {
             return (unit, true);
         }
-        if (target.GetSkill(39) && !unit.GetSkill(39)) // Thousand Needles
+        if (target.GetSkill(39) && !unit.GetSkill(39) && !IsTargetOnSlothRainTile) // Thousand Needles
         {
             return (target, true);
         }
 
-        if (SpeedDiff >= 20)
+        if (!IsUnitOnSlothRainTile)
         {
-            return (unit, true);
+            if (SpeedDiff >= 20)
+            {
+                return (unit, true);
+            }
+            else if (SpeedDiff >= 7)
+            {
+                return (unit, false);
+            }
         }
-        else if (SpeedDiff >= 7)
+        if (!IsTargetOnSlothRainTile)
         {
-            return (unit, false);
+            if (SpeedDiff <= -20)
+            {
+                return (target, true);
+            }
+            else if (SpeedDiff <= -7)
+            {
+                return (target, false);
+            }
         }
-        if (SpeedDiff <= -20)
-        {
-            return (target, true);
-        }
-        else if (SpeedDiff <= -7)
-        {
-            return (target, false);
-        }
-
         return (null, false);
 
     }

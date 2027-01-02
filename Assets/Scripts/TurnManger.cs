@@ -172,19 +172,53 @@ public class TurnManger : MonoBehaviour
             FSS.CreateAction(4, 2, -1);
         }
 
+
+        // Envy Rain
+        if (weatherManager.RainType == 3)
+        {
+            List<UnitScript> CharactersinRain = new List<UnitScript>();
+            int HPtotal = 0;
+            foreach (GameObject UnitGO in GridScript.allunitGOs)
+            {
+                UnitScript US = UnitGO.GetComponent<UnitScript>();
+                if (US.UnitCharacteristics.currentTile != null && US.UnitCharacteristics.currentTile.RemainingRainTurns > 0)
+                {
+                    CharactersinRain.Add(US);
+                    HPtotal += US.UnitCharacteristics.currentHP;
+                }
+            }
+            HPtotal = HPtotal / CharactersinRain.Count;
+            foreach (UnitScript CharaUS in CharactersinRain)
+            {
+                Character Chara = CharaUS.UnitCharacteristics;
+
+                int TargetHP = Mathf.Min((int)Chara.AjustedStats.HP, Mathf.Max(1, HPtotal));
+
+                int HPChange = TargetHP - Chara.currentHP;
+                Chara.currentHP = TargetHP;
+
+                if (HPChange > 0)
+                {
+                    CharaUS.AddNumber(HPChange, true, "Rain");
+                }
+                else if (HPChange < 0)
+                {
+                    CharaUS.AddNumber(Mathf.Abs(HPChange), false, "Rain");
+                }
+
+            }
+        }
+
+
         foreach (GameObject unit in charactertoappy)
         {
-
-
-
             unit.GetComponent<UnitScript>().BeginningofTurnTrigger(charactertoappy);
-
-
         }
 
 
         if (charactertoappy == playableunitGO) // true change of turns;
         {
+
             MapEventManager.instance.TriggerEventCheck(currentTurn);
             //reset mechanisms
             foreach (List<GameObject> list in GridScript.instance.Grid)
@@ -208,7 +242,7 @@ public class TurnManger : MonoBehaviour
         GetComponent<AttackTurnScript>().DeathCleanup();
         GridScript.InitializeGOList();
         minimapScript.UpdateMinimap();
-
+        weatherManager.UpdateRain();
     }
 
     /// <summary>

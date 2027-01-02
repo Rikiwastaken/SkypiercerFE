@@ -10,6 +10,7 @@ public class AttackTurnScript : MonoBehaviour
 
     [Header("Pointers")]
     private TurnManger TurnManager;
+    private WeatherManager _WeatherManager;
     [SerializeField] private ExpBarScript expbar;
 
     [SerializeField] private UnitScript CurrentEnemy;
@@ -104,6 +105,7 @@ public class AttackTurnScript : MonoBehaviour
         combatsceneloader = FindAnyObjectByType<CombatSceneLoader>();
         battleInfotextScript = FindAnyObjectByType<BattleInfotext>(FindObjectsInactive.Include);
         camScriptV2 = cameraScriptV2.instance;
+        _WeatherManager = gridScript.GetComponent<WeatherManager>();
     }
 
     // Update is called once per frame
@@ -1378,6 +1380,11 @@ public class AttackTurnScript : MonoBehaviour
                     charunit1.currentHP = charunit2.currentHP;
                 }
             }
+            if (_WeatherManager.RainType == 7) //Greed Rain
+            {
+                GreedRainTrigger(charunit1, charunit2);
+                GreedRainTrigger(charunit2, charunit1);
+            }
 
 
 
@@ -1390,6 +1397,37 @@ public class AttackTurnScript : MonoBehaviour
 
 
 
+    }
+
+    private void GreedRainTrigger(Character Char1, Character Char2)
+    {
+        if (Char1.currentTile != null && Char1.currentTile.RemainingRainTurns > 0)
+        {
+            int skilltoSteal = 0;
+            if (Char2.UnitSkill > 0)
+            {
+                skilltoSteal = Char2.UnitSkill;
+            }
+            else if (Char2.SecondUnitSkill > 0)
+            {
+                skilltoSteal = Char2.SecondUnitSkill;
+            }
+            else
+            {
+                foreach (int EquipedSkillID in Char2.EquipedSkills)
+                {
+                    if (EquipedSkillID > 0)
+                    {
+                        skilltoSteal = EquipedSkillID;
+                        break;
+                    }
+                }
+            }
+            if (skilltoSteal > 0)
+            {
+                Char1.TemporarySkill = skilltoSteal;
+            }
+        }
     }
 
     private void TwistOfFateTrigger(UnitScript unit1, UnitScript unit2)

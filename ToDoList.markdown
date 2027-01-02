@@ -40,6 +40,18 @@ scanner uniquement les unités concernées et pas toutes les unités.
 
 - Make visual for telekinesis (shader with outline ?)
 
+
+## Rain effects
+- Random skill effect (same for every unit) if starts turn on rainy tile (Lust) (done)
+- Flips Str/Def and Psy/Res when fighting (Pride) (done)
+- Averages the HP of all units present on rainy tiles (Envy) (done)
+- Doubles blade durability consumption and damage dealt and taken by 30% (Wrath)(done)
+- Increases or decreases Damage dealt realtively to how max HP is close to full (up to 150%) but decreases HP by 20% at beginning of turn.(Gluttony) (done)
+- Units can no longer double or triple attack, but Decreases damage taken by (speed - level)/3; (Sloth) (done)
+- Unit gets a temporary copy of the enemy's skill after combat. (Greed) (done)
+
+
+
 ## Visuals
 
 - Make animations use root motions (in combat scene manager move animaotr transform instead of parent GO)

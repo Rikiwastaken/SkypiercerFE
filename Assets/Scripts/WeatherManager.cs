@@ -16,6 +16,17 @@ public class WeatherManager : MonoBehaviour
 
     public bool alwaysrainy;
 
+    [Header("Rain Types:\n0: Basic\n1: Lust\n2: Pride\n3: Envy\n4: Wrath\n5: Gluttony\n6: Sloth\n7: Greed")]
+
+    public int RainType;
+
+    [Header("Special Rain Effects")]
+
+    public int WrathRainAttackBonus = 30;
+    public int WrathRainDefBonus = 30;
+    public int GluttonyMaxDmgBonus = 50;
+
+    [Header("Special Visuals")]
     [SerializeField] private List<List<GridSquareScript>> sunnytilesgroups;
     [SerializeField] private List<List<GridSquareScript>> rainytilesgroups;
     [SerializeField] private List<List<GridSquareScript>> cloudytilesgroups;
@@ -39,6 +50,9 @@ public class WeatherManager : MonoBehaviour
     [SerializeField] private Transform WeatherGOHolder;
 
     private InputAction _ShowWeatherAction;
+
+    private int LastLustRandomSkillTurn = -1;
+    private int LustRandomSkillID;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -364,5 +378,31 @@ public class WeatherManager : MonoBehaviour
                 Tile.justbecamerain = true;
             }
         }
+    }
+
+
+    public void GetLustRandomSkill(UnitScript.Character Char)
+    {
+        int currentturn = TurnManger.instance.currentTurn;
+        if (currentturn != LastLustRandomSkillTurn)
+        {
+            LastLustRandomSkillTurn = currentturn;
+            DataScript.Skill skill = null;
+            int safeguard = 0;
+            while ((skill == null || !skill.buyable) && safeguard < 100)
+            {
+                int RandomNumber = gridScript.allunitGOs[0].GetComponent<RandomScript>().GetPersonalityValue(0);
+                int SKillRankInList = (int)((DataScript.instance.SkillList.Count - 1) * ((float)RandomNumber / 100f));
+                int SkillID = Mathf.Min(Mathf.Max(1, SKillRankInList), DataScript.instance.SkillList.Count - 1);
+                skill = DataScript.instance.SkillList[SkillID];
+                safeguard++;
+            }
+            if (safeguard >= 100)
+            {
+                skill = DataScript.instance.SkillList[1];
+            }
+            LustRandomSkillID = skill.ID;
+        }
+        Char.TemporarySkill = LustRandomSkillID;
     }
 }

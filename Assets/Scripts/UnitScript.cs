@@ -258,7 +258,7 @@ public class UnitScript : MonoBehaviour
     private ActionsMenu actionsMenu;
     private GridScript GridScript;
     private MinimapScript MinimapScript;
-
+    private WeatherManager _WeatherManager;
 
     public Character UnitCharacteristics;
 
@@ -432,6 +432,7 @@ public class UnitScript : MonoBehaviour
     void Start()
     {
         actionsMenu = ActionsMenu.instance;
+        _WeatherManager = GridScript.instance.GetComponent<WeatherManager>();
         if (ActiveModel == null)
         {
             InstantiateCharacterModel();
@@ -1117,6 +1118,23 @@ public class UnitScript : MonoBehaviour
         }
 
 
+        //Rain Effects
+        if (UnitCharacteristics.currentTile != null && UnitCharacteristics.currentTile.RemainingRainTurns > 0)
+        {
+            // Lust rain
+            if (_WeatherManager.RainType == 1)
+            {
+                _WeatherManager.GetLustRandomSkill(UnitCharacteristics);
+            }
+            else if (_WeatherManager.RainType == 5) // Gluttony rain
+            {
+                int HPLost = (int)(UnitCharacteristics.currentHP * 0.2f);
+                UnitCharacteristics.currentHP -= HPLost;
+                AddNumber(HPLost, false, "Rain");
+            }
+        }
+
+
 
         // Reset Motvate use
         UnitCharacteristics.motivateusedthisturn = false;
@@ -1356,7 +1374,7 @@ public class UnitScript : MonoBehaviour
 
         SaveManager.DifficultyOptionsClass difficultyOptions = SaveManager.instance.Options._DifficultyOptionsClass;
 
-        if(UnitCharacteristics.affiliation=="playable")
+        if (UnitCharacteristics.affiliation == "playable")
         {
             UnitCharacteristics.AjustedStats.HP = (int)(UnitCharacteristics.AjustedStats.HP * difficultyOptions.AllyHPmultiplier);
         }
@@ -1411,10 +1429,10 @@ public class UnitScript : MonoBehaviour
             if (mastery.weapontype.ToLower() == weapontounlock)
             {
 
-                int masteryearned = 1*SaveManager.instance.Options._DifficultyOptionsClass.BladeExpMultiplier;
+                int masteryearned = 1 * SaveManager.instance.Options._DifficultyOptionsClass.BladeExpMultiplier;
                 if (GetSkill(11))
                 {
-                    masteryearned *=2;
+                    masteryearned *= 2;
                 }
                 if (secundary)
                 {
@@ -2578,7 +2596,7 @@ public class UnitScript : MonoBehaviour
             {
                 float DifficultyStatBonus = DifficultyOptions.EnemyStatBonus * MapInitializer.instance.ChapterID;
                 ClassInfo classtoapply = DataScript.instance.ClassList[UnitCharacteristics.enemyStats.classID];
-                UnitCharacteristics.stats.HP = classtoapply.BaseStats.HP+ DifficultyOptions.EnemyStatBonus;
+                UnitCharacteristics.stats.HP = classtoapply.BaseStats.HP + DifficultyOptions.EnemyStatBonus;
                 UnitCharacteristics.stats.Strength = classtoapply.BaseStats.Strength + DifficultyOptions.EnemyStatBonus;
                 UnitCharacteristics.stats.Psyche = classtoapply.BaseStats.Psyche + DifficultyOptions.EnemyStatBonus;
                 UnitCharacteristics.stats.Defense = classtoapply.BaseStats.Defense + DifficultyOptions.EnemyStatBonus;
@@ -2831,7 +2849,7 @@ public class UnitScript : MonoBehaviour
         if (UnitCharacteristics.affiliation == "playable")
         {
             fixedgrowth = DataScript.instance.FixedGrowth;
-            int SkillCoinsToAdd = 1*SaveManager.instance.Options._DifficultyOptionsClass.SkillCoinMultiplier;
+            int SkillCoinsToAdd = 1 * SaveManager.instance.Options._DifficultyOptionsClass.SkillCoinMultiplier;
             DataScript.instance.SkillCoins += SkillCoinsToAdd;
         }
 
@@ -4734,10 +4752,10 @@ public class UnitScript : MonoBehaviour
 
         SaveManager.DifficultyOptionsClass DifficultyOptions = SaveManager.instance.Options._DifficultyOptionsClass;
 
-        if(UnitCharacteristics.affiliation=="playable")
+        if (UnitCharacteristics.affiliation == "playable")
         {
-            statbonuses.TelekDamage += (int)(100 - DifficultyOptions.AllyDmgmultiplier*100);
-            statbonuses.PhysDamage += (int)(100 - DifficultyOptions.AllyDmgmultiplier*100);
+            statbonuses.TelekDamage += (int)(100 - DifficultyOptions.AllyDmgmultiplier * 100);
+            statbonuses.PhysDamage += (int)(100 - DifficultyOptions.AllyDmgmultiplier * 100);
         }
         else
         {
@@ -4746,9 +4764,34 @@ public class UnitScript : MonoBehaviour
         }
 
 
+        // Rain Effects
+        if (UnitCharacteristics.currentTile != null && UnitCharacteristics.currentTile.RemainingRainTurns > 0)
+        {
+            // Wrath Rain
+            if (_WeatherManager.RainType == 4)
+            {
+                statbonuses.TelekDamage += _WeatherManager.WrathRainAttackBonus;
+                statbonuses.PhysDamage += _WeatherManager.WrathRainAttackBonus;
+                statbonuses.DamageReduction += _WeatherManager.WrathRainAttackBonus;
+            }
+            else if (_WeatherManager.RainType == 5) // Gluttony Rain
+            {
+                float HPRatio = (float)UnitCharacteristics.currentHP / UnitCharacteristics.AjustedStats.HP;
+                int damagebonus = (int)(_WeatherManager.GluttonyMaxDmgBonus * HPRatio);
+                statbonuses.TelekDamage += damagebonus;
+                statbonuses.PhysDamage += damagebonus;
+            }
+            else if (_WeatherManager.RainType == 6) // Sloth Rain
+            {
+                int DamageReduction = ((int)UnitCharacteristics.AjustedStats.Speed - UnitCharacteristics.level) / 3;
+                statbonuses.DamageReduction += DamageReduction;
+            }
+        }
 
 
-            return statbonuses;
+
+
+        return statbonuses;
     }
 
 
